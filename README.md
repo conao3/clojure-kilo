@@ -1,4 +1,12 @@
-# clojure-kilo
+<p align="center"><img src="docs/assets/banner.png" alt="clojure-kilo: A small terminal text editor written in Clojure" width="880"></p>
+
+<p align="center"><strong>A small terminal text editor written in Clojure</strong></p>
+
+<p align="center"><a href="LICENSE"><img src="https://img.shields.io/github/license/conao3/clojure-kilo" alt="License"></a> <a href="https://github.com/conao3/clojure-kilo/stargazers"><img src="https://img.shields.io/github/stars/conao3/clojure-kilo?style=flat" alt="GitHub stars"></a></p>
+
+<p align="center"><a href="#installation">Install</a> | <a href="#usage">Usage</a> | <a href="#keyboard-shortcuts">Keyboard Shortcuts</a> | <a href="#license">License</a></p>
+
+<h1 align="center">clojure-kilo</h1>
 
 A minimal terminal text editor written in Clojure, inspired by [kilo](https://github.com/antirez/kilo).
 
