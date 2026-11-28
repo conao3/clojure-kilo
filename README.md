@@ -34,6 +34,14 @@ cd clojure-kilo
 clojure -M -m kilo.core [filename]
 ```
 
+With a file name, the editor shows the file, a debug line, and the status bar (screenshots use sample data):
+
+<img src="images/editor.png" width="836" alt="clojure-kilo editing a sample C file">
+
+Without a file name, it shows the welcome screen:
+
+<img src="images/welcome.png" width="836" alt="clojure-kilo welcome screen">
+
 ### Building and Running as Uberjar
 
 ```bash
