@@ -31,7 +31,7 @@
 (def numrows (atom 0))
 
 (def tab-stop (atom 8))
-(def debugp (atom true))
+(def debugp (atom false))
 
 (defrecord Row [chars render])
 (def row (atom []))                     ; list of Row
@@ -79,9 +79,8 @@
 (defn disable-raw-mode [terminal-config]
   (exec "/usr/bin/env" "stty" terminal-config))
 
-(defn editor-read-key []
-  (let [stdin (java.io.BufferedReader. *in*)
-        c (read1 stdin)]
+(defn editor-read-key [stdin]
+  (let [c (read1 stdin)]
     (cond
       (= c 0x1b)
       (let [c0 (atom 0)
@@ -251,8 +250,8 @@
         (reset! cx (:size trow)))))
   c)
 
-(defn editor-process-keypress []
-  (let [c (editor-read-key)]
+(defn editor-process-keypress [stdin]
+  (let [c (editor-read-key stdin)]
     (cond
       (= c (ctrl-key \q)) -1
       (or
@@ -290,14 +289,15 @@
     (reset! screen-columns columns)))
 
 (defn -main [& args]
-  (let [terminal-config (enable-raw-mode)]
+  (let [terminal-config (enable-raw-mode)
+        stdin (java.io.BufferedReader. *in*)]
     (init-editor)
     (if (<= 1 (count args))
       (editor-open (nth args 0)))
     (loop [inpt 0]
       (when-not (= inpt -1)
         (editor-refresh-screen)
-        (recur (editor-process-keypress))))
+        (recur (editor-process-keypress stdin))))
     (print "\u001b[2J")
     (print "\u001b[H")
     (flush)
