@@ -6,7 +6,7 @@
 
 <p align="center"><a href="#installation">Install</a> | <a href="#usage">Usage</a> | <a href="#keyboard-shortcuts">Keyboard Shortcuts</a> | <a href="#license">License</a></p>
 
-<h1 align="center">clojure-kilo</h1>
+<h1>clojure-kilo</h1>
 
 A minimal terminal text editor written in Clojure, inspired by [kilo](https://github.com/antirez/kilo).
 
