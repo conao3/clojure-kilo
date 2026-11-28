@@ -42,7 +42,7 @@ cd clojure-kilo
 clojure -M -m kilo.core [filename]
 ```
 
-With a file name, the editor shows the file, a debug line, and the status bar (screenshots use sample data):
+With a file name, the editor shows the file and the status bar (screenshots use sample data):
 
 <img src="images/editor.png" width="836" alt="clojure-kilo editing a sample C file">
 
