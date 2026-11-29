@@ -57,6 +57,12 @@ clojure -T:build uberjar
 java -jar target/kilo-standalone.jar [filename]
 ```
 
+### Running the Tests
+
+```bash
+clojure -M:test
+```
+
 ## Keyboard Shortcuts
 
 | Key | Action |

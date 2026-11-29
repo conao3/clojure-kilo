@@ -243,7 +243,7 @@
             (swap! cy inc)
             (reset! cx 0)))))
     (= c ARROW-UP) (swap! cy #(max 0 (dec %)))
-    (= c ARROW-DOWN) (swap! cy #(min (dec @numrows) (inc %))))
+    (= c ARROW-DOWN) (swap! cy #(max 0 (min (dec @numrows) (inc %)))))
   (when (and (not (= 0 @numrows)) (< @cy @numrows))
     (let [trow (nth @row @cy)]
       (when (< (:size trow) @cx)
@@ -261,14 +261,16 @@
        (= c ARROW-DOWN))
       (editor-move-cursor c)
       (= c HOME-KEY) (reset! cx 0)
-      (= c END-KEY) (reset! cx (:size (nth @row @cy)))
+      (= c END-KEY)
+      (when (< @cy @numrows)
+        (reset! cx (:size (nth @row @cy))))
       (= c PAGE-UP)
       (do
         (reset! cy @rowoff)
         (dotimes [_ @screen-rows] (editor-move-cursor ARROW-UP)))
       (= c PAGE-DOWN)
       (do
-        (reset! cy (min (dec @numrows) (dec (+ @rowoff @screen-rows))))
+        (reset! cy (max 0 (min (dec @numrows) (dec (+ @rowoff @screen-rows)))))
         (dotimes [_ @screen-rows] (editor-move-cursor ARROW-DOWN)))
       :else c)))
 
