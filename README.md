@@ -12,12 +12,13 @@ A minimal terminal text editor written in Clojure, inspired by [kilo](https://gi
 
 ## Overview
 
-clojure-kilo is a lightweight, terminal-based text editor that demonstrates building a complete editor from scratch in Clojure. It features raw terminal mode handling, cursor navigation, scrolling, and a status bar.
+clojure-kilo is a lightweight, terminal-based text editor that demonstrates the foundations of a terminal editor in Clojure: raw terminal mode, cursor navigation, scrolling, and a status bar. It currently opens files for viewing only and does not modify them.
 
 ## Features
 
-- File viewing with syntax-aware tab rendering
-- Full cursor navigation (arrow keys, Home, End, Page Up/Down)
+- File viewing with tab expansion
+- Cursor navigation with arrow keys, page keys, and whole-file jumps
+- Optional line numbers that stay visible while scrolling horizontally
 - Horizontal and vertical scrolling
 - Status bar with file information and cursor position
 - Cross-line cursor movement
@@ -25,6 +26,7 @@ clojure-kilo is a lightweight, terminal-based text editor that demonstrates buil
 ## Requirements
 
 - Java 11 or later
+- A terminal with ANSI escape sequences and a POSIX `stty` command
 - [Clojure CLI](https://clojure.org/guides/install_clojure) 1.11+
 
 ## Installation
@@ -72,7 +74,12 @@ clojure -M:test
 | End | Go to end of line |
 | Page Up | Scroll up one screen |
 | Page Down | Scroll down one screen |
+| Ctrl+Home | Go to the beginning of the file |
+| Ctrl+End | Go to the end of the last line |
+| Ctrl+L | Toggle line numbers (off by default) |
 | Ctrl+Q | Quit |
+
+Line numbers are hidden if the terminal is too narrow to show both the numbers and file text. Ctrl+Home and Ctrl+End depend on the terminal forwarding those key combinations to the editor.
 
 ## License
 
