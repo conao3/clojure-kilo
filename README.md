@@ -1,4 +1,4 @@
-<p align="center"><img src="docs/assets/banner.png" alt="clojure-kilo: A small terminal text editor written in Clojure" width="880"></p>
+<p align="center"><img src="docs/assets/banner.png" alt="kilo: A small terminal text editor written in Clojure" width="880"></p>
 
 <p align="center"><strong>A small terminal text editor written in Clojure</strong></p>
 
@@ -6,7 +6,7 @@
 
 <p align="center"><a href="#installation">Install</a> | <a href="#usage">Usage</a> | <a href="#keyboard-shortcuts">Keyboard Shortcuts</a> | <a href="#license">License</a></p>
 
-<h1>clojure-kilo</h1>
+<h1>kilo</h1>
 
 A minimal terminal text editor written in Clojure, inspired by [kilo](https://github.com/antirez/kilo).
 
